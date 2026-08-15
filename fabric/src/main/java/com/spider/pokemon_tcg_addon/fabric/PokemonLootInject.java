@@ -1,4 +1,4 @@
-package com.spider.pokemon_tcg_addon.loot;
+package com.spider.pokemon_tcg_addon.fabric;
 
 import com.spider.pokemon_tcg_addon.item.PokemonItems;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;

@@ -1,0 +1,86 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev'
+    id 'maven-publish'
+}
+
+base {
+    archivesName = "${rootProject.archives_base_name}-neoforge"
+}
+
+def commonClientJava = fileTree('../src/client/java') {
+    include 'com/spider/pokemon_tcg_addon/**'
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ['src/main/java', '../src/main/java']
+        resources.srcDirs = ['src/main/resources', '../src/main/resources']
+    }
+}
+
+tasks.named('compileJava') {
+    source(commonClientJava)
+}
+
+tasks.named('sourcesJar') {
+    from(commonClientJava)
+}
+
+neoForge {
+    version = rootProject.neoforge_version
+
+    runs {
+        configureEach {
+            systemProperty('neoforge.enabledGameTestNamespaces', rootProject.mod_id)
+            ideName = "NeoForge ${it.name.capitalize()} (${project.path})"
+        }
+        client {
+            client()
+            gameDirectory = file('runs/client')
+        }
+        server {
+            server()
+            gameDirectory = file('runs/server')
+        }
+    }
+
+    mods {
+        "${rootProject.mod_id}" {
+            sourceSet sourceSets.main
+        }
+    }
+}
+
+dependencies {
+    implementation files(rootProject.file("${rootProject.mtgcard_project_dir}/neoforge/build/libs/MtgCard-neoforge-${rootProject.mtgcard_version}.jar"))
+    compileOnly "mezz.jei:jei-${rootProject.jei_minecraft_version}-common-api:${rootProject.jei_version}"
+}
+
+processResources {
+    inputs.property 'version', rootProject.version
+    inputs.property 'minecraft_version', rootProject.minecraft_version
+    inputs.property 'minecraft_version_range', rootProject.minecraft_version_range
+    inputs.property 'neoforge_version', rootProject.neoforge_version
+    inputs.property 'neoforge_loader_version_range', rootProject.neoforge_loader_version_range
+    inputs.property 'mtgcard_version', rootProject.mtgcard_version
+    filteringCharset 'UTF-8'
+
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand 'version': rootProject.version,
+                'minecraft_version': rootProject.minecraft_version,
+                'minecraft_version_range': rootProject.minecraft_version_range,
+                'neoforge_version': rootProject.neoforge_version,
+                'neoforge_loader_version_range': rootProject.neoforge_loader_version_range,
+                'mtgcard_version': rootProject.mtgcard_version
+    }
+}
+
+publishing {
+    publications {
+        create('mavenJava', MavenPublication) {
+            artifactId = base.archivesName.get()
+            from components.java
+        }
+    }
+}

@@ -3,8 +3,6 @@ package com.spider.pokemon_tcg_addon.net;
 import com.spider.mtgcard.deckcontrol.DeckControlBlockEntity;
 import com.spider.pokemon_tcg_addon.Pokemon_tcg_addon;
 import com.spider.pokemon_tcg_addon.prize.PokemonPrizePools;
-import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
-import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -18,8 +16,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class PokemonPackets {
-    private static boolean typesRegistered = false;
-    private static boolean serverReceiversRegistered = false;
+    private static ServerSender serverSender = (player, payload) ->
+            Pokemon_tcg_addon.LOGGER.warn("No packet sender registered for {}", payload.type().id());
 
     public record PrizePoolOpenS2C(BlockPos pos, List<ItemStack> cards) implements CustomPacketPayload {
         public static final Type<PrizePoolOpenS2C> ID = new Type<>(
@@ -70,24 +68,14 @@ public final class PokemonPackets {
         }
     }
 
-    public static void registerTypes() {
-        if (typesRegistered) return;
-        typesRegistered = true;
-        PayloadTypeRegistry.clientboundPlay().register(PrizePoolOpenS2C.ID, PrizePoolOpenS2C.CODEC);
-        PayloadTypeRegistry.serverboundPlay().register(PrizePoolDrawC2S.ID, PrizePoolDrawC2S.CODEC);
+    public static synchronized void setServerSender(ServerSender sender) {
+        serverSender = sender == null ? serverSender : sender;
     }
 
-    public static void registerServerReceivers() {
-        registerTypes();
-        if (serverReceiversRegistered) return;
-        serverReceiversRegistered = true;
-
-        ServerPlayNetworking.registerGlobalReceiver(PrizePoolDrawC2S.ID, (payload, ctx) ->
-                ctx.server().execute(() -> {
-                    if (!(ctx.player().level() instanceof ServerLevel)) return;
-                    PokemonPrizePools.drawPrizeCards(ctx.player(), payload.pos(), payload.selectedMask());
-                })
-        );
+    public static void handlePrizePoolDraw(ServerPlayer player, PrizePoolDrawC2S payload) {
+        if (player == null || payload == null) return;
+        if (!(player.level() instanceof ServerLevel)) return;
+        PokemonPrizePools.drawPrizeCards(player, payload.pos(), payload.selectedMask());
     }
 
     public static void sendPrizePoolScreen(ServerPlayer player, DeckControlBlockEntity deckControl) {
@@ -102,7 +90,12 @@ public final class PokemonPackets {
             copies.add(stack.copyWithCount(1));
         }
         if (copies.isEmpty()) return;
-        ServerPlayNetworking.send(player, new PrizePoolOpenS2C(pos, List.copyOf(copies)));
+        serverSender.send(player, new PrizePoolOpenS2C(pos, List.copyOf(copies)));
+    }
+
+    @FunctionalInterface
+    public interface ServerSender {
+        void send(ServerPlayer player, PrizePoolOpenS2C payload);
     }
 
     private PokemonPackets() {

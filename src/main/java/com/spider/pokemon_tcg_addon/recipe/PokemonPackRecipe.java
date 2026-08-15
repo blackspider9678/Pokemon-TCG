@@ -1,6 +1,7 @@
 package com.spider.pokemon_tcg_addon.recipe;
 
 import com.mojang.serialization.MapCodec;
+import com.spider.pokemon_tcg_addon.item.PokemonBundles;
 import com.spider.pokemon_tcg_addon.item.PokemonItems;
 import com.spider.pokemon_tcg_addon.item.PokemonPackItem;
 import net.minecraft.core.component.DataComponents;
@@ -9,7 +10,6 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.item.crafting.CustomRecipe;
@@ -52,7 +52,7 @@ public class PokemonPackRecipe extends CustomRecipe {
     private static ItemStack findCenterYellowBundle(CraftingInput input) {
         if (input == null || input.width() != 3 || input.height() != 3) return null;
         ItemStack center = input.getItem(1, 1);
-        return center.is(Items.YELLOW_BUNDLE) ? center : null;
+        return PokemonBundles.isYellowBundle(center) ? center : null;
     }
 
     private static boolean hasPaperRing(CraftingInput input) {
@@ -61,7 +61,7 @@ public class PokemonPackRecipe extends CustomRecipe {
         for (int y = 0; y < 3; y++) {
             for (int x = 0; x < 3; x++) {
                 if (x == 1 && y == 1) continue;
-                if (!input.getItem(x, y).is(Items.PAPER)) return false;
+                if (!input.getItem(x, y).is(net.minecraft.world.item.Items.PAPER)) return false;
             }
         }
         return true;

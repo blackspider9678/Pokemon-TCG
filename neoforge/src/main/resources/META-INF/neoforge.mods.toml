@@ -1,0 +1,31 @@
+modLoader = "javafml"
+loaderVersion = "${neoforge_loader_version_range}"
+license = "All-Rights-Reserved"
+
+[[mods]]
+modId = "pokemon_tcg_addon"
+version = "${version}"
+displayName = "Pokemon TCG Addon"
+authors = "Spider"
+description = '''Pokemon TCG Addon to MTGCard mod'''
+
+[[dependencies.pokemon_tcg_addon]]
+modId = "neoforge"
+type = "required"
+versionRange = "[${neoforge_version},)"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.pokemon_tcg_addon]]
+modId = "minecraft"
+type = "required"
+versionRange = "${minecraft_version_range}"
+ordering = "NONE"
+side = "BOTH"
+
+[[dependencies.pokemon_tcg_addon]]
+modId = "mtgcard"
+type = "required"
+versionRange = "[${mtgcard_version},)"
+ordering = "AFTER"
+side = "BOTH"

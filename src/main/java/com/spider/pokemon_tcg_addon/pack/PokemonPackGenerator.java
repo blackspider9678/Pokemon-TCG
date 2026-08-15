@@ -3,6 +3,7 @@ package com.spider.pokemon_tcg_addon.pack;
 import com.spider.mtgcard.content.pack.PackOpenManager;
 import com.spider.mtgcard.net.ModPayloads;
 import com.spider.pokemon_tcg_addon.Pokemon_tcg_addon;
+import com.spider.pokemon_tcg_addon.item.PokemonBundles;
 import com.spider.pokemon_tcg_addon.card.PokemonCardRepository;
 import com.spider.pokemon_tcg_addon.card.PokemonCardStackBuilder;
 import net.minecraft.core.component.DataComponents;
@@ -12,7 +13,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.ItemStackTemplate;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.BundleContents;
 
 import java.util.ArrayList;
@@ -226,7 +226,7 @@ public final class PokemonPackGenerator {
                 return;
             }
 
-            ItemStack bundle = new ItemStack(Items.YELLOW_BUNDLE);
+            ItemStack bundle = PokemonBundles.yellowBundleStack();
             List<ItemStackTemplate> templates = cards.stream()
                     .map(ItemStack::copy)
                     .filter(stack -> !stack.isEmpty())

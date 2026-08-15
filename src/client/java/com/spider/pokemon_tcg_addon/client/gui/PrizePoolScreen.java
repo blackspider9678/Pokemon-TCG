@@ -1,8 +1,7 @@
 package com.spider.pokemon_tcg_addon.client.gui;
 
-import com.spider.pokemon_tcg_addon.net.PokemonPackets;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.minecraft.client.gui.GuiGraphics;
+import com.spider.pokemon_tcg_addon.client.PokemonClientPackets;
+import com.spider.mtgcard.client.compat.GuiGraphics;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -127,7 +126,7 @@ public class PrizePoolScreen extends Screen {
     private void confirm() {
         int mask = selectedMask();
         if (mask == 0) return;
-        ClientPlayNetworking.send(new PokemonPackets.PrizePoolDrawC2S(controllerPos, mask));
+        PokemonClientPackets.sendPrizePoolDraw(controllerPos, mask);
         onClose();
     }
 

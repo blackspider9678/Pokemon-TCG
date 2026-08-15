@@ -11,16 +11,16 @@
   "environment": "*",
   "entrypoints": {
     "fabric-datagen": [
-      "com.spider.pokemon_tcg_addon.client.Pokemon_tcg_addonDataGenerator"
+      "com.spider.pokemon_tcg_addon.fabric.Pokemon_tcg_addonDataGenerator"
     ],
     "client": [
-      "com.spider.pokemon_tcg_addon.client.Pokemon_tcg_addonClient"
+      "com.spider.pokemon_tcg_addon.fabric.PokemonTcgAddonFabricClient"
     ],
     "jei_mod_plugin": [
       "com.spider.pokemon_tcg_addon.client.compat.jei.PokemonJeiPlugin"
     ],
     "main": [
-      "com.spider.pokemon_tcg_addon.Pokemon_tcg_addon"
+      "com.spider.pokemon_tcg_addon.fabric.PokemonTcgAddonFabric"
     ]
   },
   "mixins": [
@@ -28,8 +28,8 @@
   ],
   "depends": {
     "fabricloader": ">=${loader_version}",
-    "fabric-api": ">=${fabric_version}",
-    "minecraft": "${minecraft_version}",
+    "fabric-api": "${fabric_api_version_range}",
+    "minecraft": "${minecraft_version_range}",
     "mtgcard": ">=${mtgcard_version}"
   }
 }

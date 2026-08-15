@@ -1,4 +1,4 @@
-package com.spider.pokemon_tcg_addon.client;
+package com.spider.pokemon_tcg_addon.fabric;
 
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;

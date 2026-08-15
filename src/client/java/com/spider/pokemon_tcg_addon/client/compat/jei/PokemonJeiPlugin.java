@@ -1,6 +1,7 @@
 package com.spider.pokemon_tcg_addon.client.compat.jei;
 
 import com.spider.pokemon_tcg_addon.Pokemon_tcg_addon;
+import com.spider.pokemon_tcg_addon.item.PokemonBundles;
 import com.spider.pokemon_tcg_addon.item.PokemonItems;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
@@ -39,7 +40,7 @@ public final class PokemonJeiPlugin implements IModPlugin {
                 .pattern("#B#")
                 .pattern("###")
                 .define('#', Ingredient.of(Items.PAPER))
-                .define('B', Ingredient.of(Items.YELLOW_BUNDLE))
+                .define('B', Ingredient.of(PokemonBundles.yellowBundleItem()))
                 .build();
 
         ResourceKey<Recipe<?>> id = ResourceKey.create(
