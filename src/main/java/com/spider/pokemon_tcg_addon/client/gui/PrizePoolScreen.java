@@ -3,6 +3,7 @@ package com.spider.pokemon_tcg_addon.client.gui;
 import com.spider.pokemon_tcg_addon.net.PokemonPackets;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -59,6 +60,10 @@ public class PrizePoolScreen extends Screen {
     }
 
     @Override
+    public final void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+        render(new GuiGraphics(graphics), mouseX, mouseY, delta);
+    }
+
     public void render(GuiGraphics ctx, int mouseX, int mouseY, float delta) {
         ctx.fill(0, 0, width, height, 0x99000000);
 
@@ -97,7 +102,7 @@ public class PrizePoolScreen extends Screen {
         }
 
         if (confirmButton != null) confirmButton.active = selectedMask() != 0;
-        super.render(ctx, mouseX, mouseY, delta);
+        super.extractRenderState(ctx.unwrap(), mouseX, mouseY, delta);
     }
 
     @Override

@@ -11,6 +11,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.BundleContents;
 
@@ -226,7 +227,12 @@ public final class PokemonPackGenerator {
             }
 
             ItemStack bundle = new ItemStack(Items.YELLOW_BUNDLE);
-            bundle.set(DataComponents.BUNDLE_CONTENTS, new BundleContents(cards.stream().map(ItemStack::copy).toList()));
+            List<ItemStackTemplate> templates = cards.stream()
+                    .map(ItemStack::copy)
+                    .filter(stack -> !stack.isEmpty())
+                    .map(ItemStackTemplate::fromNonEmptyStack)
+                    .toList();
+            bundle.set(DataComponents.BUNDLE_CONTENTS, new BundleContents(templates));
             ItemEntity dropped = player.drop(bundle, true);
             if (dropped == null) {
                 giveOrDrop(player, bundle);

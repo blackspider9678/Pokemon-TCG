@@ -73,8 +73,8 @@ public final class PokemonPackets {
     public static void registerTypes() {
         if (typesRegistered) return;
         typesRegistered = true;
-        PayloadTypeRegistry.playS2C().register(PrizePoolOpenS2C.ID, PrizePoolOpenS2C.CODEC);
-        PayloadTypeRegistry.playC2S().register(PrizePoolDrawC2S.ID, PrizePoolDrawC2S.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(PrizePoolOpenS2C.ID, PrizePoolOpenS2C.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(PrizePoolDrawC2S.ID, PrizePoolDrawC2S.CODEC);
     }
 
     public static void registerServerReceivers() {

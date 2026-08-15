@@ -1,46 +1,33 @@
 package com.spider.pokemon_tcg_addon.recipe;
 
+import com.mojang.serialization.MapCodec;
 import com.spider.pokemon_tcg_addon.item.PokemonItems;
 import com.spider.pokemon_tcg_addon.item.PokemonPackItem;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.component.CustomData;
-import net.minecraft.world.item.crafting.CraftingBookCategory;
 import net.minecraft.world.item.crafting.CraftingInput;
-import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.CustomRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
-import net.minecraft.world.item.crafting.ShapedRecipe;
-import net.minecraft.world.item.crafting.ShapedRecipePattern;
 import net.minecraft.world.level.Level;
 
-import java.util.Map;
-
-public class PokemonPackRecipe extends ShapedRecipe {
-    private static final ShapedRecipePattern PATTERN = ShapedRecipePattern.of(
-            Map.of(
-                    '#', Ingredient.of(Items.PAPER),
-                    'B', Ingredient.of(Items.YELLOW_BUNDLE)
-            ),
-            "###",
-            "#B#",
-            "###"
-    );
-
-    public PokemonPackRecipe(CraftingBookCategory category) {
-        super("", category, PATTERN, new ItemStack(PokemonItems.POKEMON_PACK));
-    }
+public class PokemonPackRecipe extends CustomRecipe {
+    public static final MapCodec<PokemonPackRecipe> CODEC = MapCodec.unit(PokemonPackRecipe::new);
+    public static final StreamCodec<RegistryFriendlyByteBuf, PokemonPackRecipe> STREAM_CODEC =
+            StreamCodec.unit(new PokemonPackRecipe());
 
     @Override
     public boolean matches(CraftingInput input, Level level) {
-        return super.matches(input, level);
+        return findCenterYellowBundle(input) != null && hasPaperRing(input);
     }
 
     @Override
-    public ItemStack assemble(CraftingInput input, HolderLookup.Provider registries) {
+    public ItemStack assemble(CraftingInput input) {
         ItemStack bundle = findCenterYellowBundle(input);
         if (bundle == null || !hasPaperRing(input)) return ItemStack.EMPTY;
 
@@ -58,7 +45,7 @@ public class PokemonPackRecipe extends ShapedRecipe {
     }
 
     @Override
-    public RecipeSerializer<? extends PokemonPackRecipe> getSerializer() {
+    public RecipeSerializer<PokemonPackRecipe> getSerializer() {
         return PokemonRecipes.POKEMON_PACK;
     }
 

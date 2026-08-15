@@ -8,6 +8,7 @@ import com.spider.mtgcard.deckcontrol.DeckControlBlockEntity;
 import com.spider.pokemon_tcg_addon.net.PokemonPackets;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -48,7 +49,12 @@ public final class PokemonPrizePools extends SavedData {
                     .codec();
 
     private static final SavedDataType<PokemonPrizePools> TYPE =
-            new SavedDataType<>(KEY, PokemonPrizePools::new, CODEC, null);
+            new SavedDataType<>(
+                    Identifier.fromNamespaceAndPath("pokemon_tcg_addon", KEY),
+                    PokemonPrizePools::new,
+                    CODEC,
+                    null
+            );
 
     public static PokemonPrizePools get(MinecraftServer server) {
         ServerLevel overworld = Objects.requireNonNull(server.getLevel(Level.OVERWORLD));
