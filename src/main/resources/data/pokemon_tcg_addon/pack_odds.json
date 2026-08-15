@@ -1,0 +1,232 @@
+{
+  "generic": {
+    "name": "Generic Scarlet & Violet-era booster",
+    "source": "Pokemon Support pack composition, with Scarlet & Violet base sample-rate estimates for rarity hits. Physical pull rates are not officially published by The Pokemon Company.",
+    "rare_slot_rates": {
+      "double_rare": 13.54,
+      "ultra_rare": 6.48
+    },
+    "reverse_plus_rates": {
+      "illustration_rare": 7.52,
+      "special_illustration_rare": 3.01,
+      "hyper_rare": 1.85
+    }
+  },
+  "sets": {
+    "sv1": {
+      "name": "Scarlet & Violet",
+      "source": "Card Shop Live 1728-pack Scarlet & Violet sample.",
+      "rare_slot_rates": {
+        "double_rare": 13.54,
+        "ultra_rare": 6.48
+      },
+      "reverse_plus_rates": {
+        "illustration_rare": 7.52,
+        "special_illustration_rare": 3.01,
+        "hyper_rare": 1.85
+      }
+    },
+    "sv2": {
+      "name": "Paldea Evolved",
+      "source": "TCGplayer-style public sample estimates.",
+      "rare_slot_rates": {
+        "double_rare": 13.72,
+        "ultra_rare": 6.67
+      },
+      "reverse_plus_rates": {
+        "illustration_rare": 7.69,
+        "special_illustration_rare": 3.13,
+        "hyper_rare": 1.75
+      }
+    },
+    "sv3": {
+      "name": "Obsidian Flames",
+      "source": "TCGplayer-style public sample estimates.",
+      "rare_slot_rates": {
+        "double_rare": 13.61,
+        "ultra_rare": 6.63
+      },
+      "reverse_plus_rates": {
+        "illustration_rare": 7.69,
+        "special_illustration_rare": 3.13,
+        "hyper_rare": 1.92
+      }
+    },
+    "sv3pt5": {
+      "name": "Scarlet & Violet 151",
+      "source": "TCGplayer-style public sample estimates.",
+      "rare_slot_rates": {
+        "double_rare": 13.28,
+        "ultra_rare": 6.44
+      },
+      "reverse_plus_rates": {
+        "illustration_rare": 8.50,
+        "special_illustration_rare": 3.11,
+        "hyper_rare": 1.94
+      }
+    },
+    "sv4": {
+      "name": "Paradox Rift",
+      "source": "TCGplayer-style public sample estimates.",
+      "rare_slot_rates": {
+        "double_rare": 16.67,
+        "ultra_rare": 6.67
+      },
+      "reverse_plus_rates": {
+        "illustration_rare": 7.69,
+        "special_illustration_rare": 2.13,
+        "hyper_rare": 1.22
+      }
+    },
+    "sv4pt5": {
+      "name": "Paldean Fates",
+      "source": "TCGplayer-style public sample estimates.",
+      "rare_slot_rates": {
+        "double_rare": 15.90,
+        "ultra_rare": 6.60
+      },
+      "reverse_plus_rates": {
+        "shiny_rare": 25.40,
+        "shiny_ultra_rare": 7.20,
+        "illustration_rare": 7.20,
+        "special_illustration_rare": 1.70,
+        "hyper_rare": 1.60
+      }
+    },
+    "sv5": {
+      "name": "Temporal Forces",
+      "source": "TCGplayer-style public sample estimates.",
+      "rare_slot_rates": {
+        "double_rare": 16.83,
+        "ultra_rare": 6.67
+      },
+      "reverse_plus_rates": {
+        "ace_spec_rare": 5.00,
+        "illustration_rare": 7.69,
+        "special_illustration_rare": 1.16,
+        "hyper_rare": 0.72
+      }
+    },
+    "sv6": {
+      "name": "Twilight Masquerade",
+      "source": "TCGplayer-style public sample estimates.",
+      "rare_slot_rates": {
+        "double_rare": 16.93,
+        "ultra_rare": 6.61
+      },
+      "reverse_plus_rates": {
+        "ace_spec_rare": 5.06,
+        "illustration_rare": 7.69,
+        "special_illustration_rare": 1.16,
+        "hyper_rare": 0.68
+      }
+    },
+    "sv6pt5": {
+      "name": "Shrouded Fable",
+      "source": "TCGplayer-style public sample estimates.",
+      "rare_slot_rates": {
+        "double_rare": 16.70,
+        "ultra_rare": 6.70
+      },
+      "reverse_plus_rates": {
+        "ace_spec_rare": 5.00,
+        "illustration_rare": 7.70,
+        "special_illustration_rare": 1.50,
+        "hyper_rare": 0.70
+      }
+    },
+    "sv7": {
+      "name": "Stellar Crown",
+      "source": "TCGplayer-style public sample estimates.",
+      "rare_slot_rates": {
+        "double_rare": 16.90,
+        "ultra_rare": 6.75
+      },
+      "reverse_plus_rates": {
+        "ace_spec_rare": 4.94,
+        "illustration_rare": 7.79,
+        "special_illustration_rare": 1.11,
+        "hyper_rare": 0.73
+      }
+    },
+    "sv8": {
+      "name": "Surging Sparks",
+      "source": "TCGplayer-style public sample estimates.",
+      "rare_slot_rates": {
+        "double_rare": 16.94,
+        "ultra_rare": 6.74
+      },
+      "reverse_plus_rates": {
+        "ace_spec_rare": 5.03,
+        "illustration_rare": 7.67,
+        "special_illustration_rare": 1.15,
+        "hyper_rare": 0.53
+      }
+    },
+    "sv8pt5": {
+      "name": "Prismatic Evolutions",
+      "source": "TCGplayer-style public sample estimates. Pokeball and Master Ball reverse patterns are not separately represented by this mod yet.",
+      "rare_slot_rates": {
+        "double_rare": 16.51,
+        "ultra_rare": 7.50
+      },
+      "reverse_plus_rates": {
+        "ace_spec_rare": 4.70,
+        "special_illustration_rare": 2.22,
+        "hyper_rare": 0.56
+      }
+    },
+    "sv9": {
+      "name": "Journey Together",
+      "source": "TCGplayer-style public sample estimates.",
+      "rare_slot_rates": {
+        "double_rare": 20.29,
+        "ultra_rare": 6.54
+      },
+      "reverse_plus_rates": {
+        "illustration_rare": 8.50,
+        "special_illustration_rare": 1.16,
+        "hyper_rare": 0.73
+      }
+    },
+    "sv10": {
+      "name": "Destined Rivals",
+      "source": "TCGplayer-style public sample estimates.",
+      "rare_slot_rates": {
+        "double_rare": 20.00,
+        "ultra_rare": 6.25
+      },
+      "reverse_plus_rates": {
+        "illustration_rare": 8.33,
+        "special_illustration_rare": 1.06,
+        "hyper_rare": 0.73
+      }
+    },
+    "rsv10pt5": {
+      "name": "White Flare",
+      "source": "Black Bolt and White Flare public sample estimates. Pokeball and Master Ball reverse patterns are not separately represented by this mod yet.",
+      "rare_slot_rates": {
+        "double_rare": 20.00,
+        "ultra_rare": 7.30
+      },
+      "reverse_plus_rates": {
+        "illustration_rare": 16.80,
+        "special_illustration_rare": 1.20,
+        "black_white_rare": 0.20
+      }
+    },
+    "zsv10pt5": {
+      "name": "Black Bolt",
+      "source": "Black Bolt and White Flare public sample estimates. Pokeball and Master Ball reverse patterns are not separately represented by this mod yet.",
+      "rare_slot_rates": {
+        "double_rare": 20.00,
+        "ultra_rare": 7.30
+      },
+      "reverse_plus_rates": {
+        "illustration_rare": 16.80,
+        "special_illustration_rare": 1.20,
+        "black_white_rare": 0.20
+      }
+    }
+  }
+}

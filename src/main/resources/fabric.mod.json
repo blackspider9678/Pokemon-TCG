@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "pokemon_tcg_addon",
+  "version": "${version}",
+  "name": "Pokemon TCG Addon",
+  "description": "Pokemon TCG Addon to MTGCard mod",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/pokemon_tcg_addon/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "com.spider.pokemon_tcg_addon.client.Pokemon_tcg_addonDataGenerator"
+    ],
+    "client": [
+      "com.spider.pokemon_tcg_addon.client.Pokemon_tcg_addonClient"
+    ],
+    "jei_mod_plugin": [
+      "com.spider.pokemon_tcg_addon.client.compat.jei.PokemonJeiPlugin"
+    ],
+    "main": [
+      "com.spider.pokemon_tcg_addon.Pokemon_tcg_addon"
+    ]
+  },
+  "mixins": [
+    "pokemon_tcg_addon.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}",
+    "mtgcard": ">=1.3.0"
+  }
+}
