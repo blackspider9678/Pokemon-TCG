@@ -10,6 +10,8 @@ import com.spider.pokemon_tcg_addon.net.PokemonPackets;
 import com.spider.pokemon_tcg_addon.prize.PokemonPrizePools;
 import com.spider.pokemon_tcg_addon.recipe.PokemonRecipes;
 import com.spider.pokemon_tcg_addon.store.PokemonCardStoreProvider;
+import com.spider.mtgcard.api.CardSearchProviderRegistry;
+import com.spider.pokemon_tcg_addon.card.PokemonCardSearch;
 import net.fabricmc.api.ModInitializer;
 import net.minecraft.resources.Identifier;
 import org.slf4j.Logger;
@@ -31,6 +33,10 @@ public class Pokemon_tcg_addon implements ModInitializer {
         PokemonItemGroup.register();
         PokemonDeckActions.register();
         PokemonCardStoreProvider.register();
+        CardSearchProviderRegistry.register(new CardSearchProviderRegistry.Provider() {
+            public String game() { return GAME_ID; }
+            public boolean matches(net.minecraft.world.item.ItemStack stack, String query) { return PokemonCardSearch.matches(stack, query); }
+        });
         PokemonPackets.registerTypes();
         PokemonPackets.registerServerReceivers();
         PokemonPrizePools.registerDeckboxRemovalCallback();
