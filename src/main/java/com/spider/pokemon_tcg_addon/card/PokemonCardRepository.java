@@ -509,45 +509,18 @@ public final class PokemonCardRepository {
     private record SearchSpec(String setCode, String nameQuery, List<String> tokens) {
         static SearchSpec parse(String query) {
             String raw = query == null ? "" : query.trim();
-            String set = "";
-            ArrayList<String> parts = new ArrayList<>();
-            if (!raw.isBlank()) {
-                for (String token : raw.split("\\s+")) {
-                    if (token == null || token.isBlank()) continue;
-                    String lower = token.toLowerCase(Locale.ROOT);
-                    if (lower.startsWith("set:") || lower.startsWith("s:")) {
-                        int idx = token.indexOf(':');
-                        set = sanitizeSetCode(token.substring(idx + 1));
-                        continue;
-                    }
-                    parts.add(token.replace("\"", ""));
-                }
-            }
-
-            String name = String.join(" ", parts).trim();
-            String normalized = normalizeSearchText(name);
-            List<String> tokens = normalized.isBlank() ? List.of() : List.of(normalized.split("\\s+"));
-            return new SearchSpec(set, name, tokens);
+            java.util.regex.Matcher setTerm = java.util.regex.Pattern
+                    .compile("(?i)(?:^|\\s)(?:set|s):(?:\\\"([^\\\"]+)\\\"|(\\S+))")
+                    .matcher(raw);
+            String set = !raw.matches("(?i).*\\s(?:or|\\|)\\s.*") && setTerm.find()
+                    ? sanitizeSetCode(setTerm.group(1) != null ? setTerm.group(1) : setTerm.group(2)) : "";
+            return new SearchSpec(set, raw, raw.isBlank() ? List.of() : List.of(raw));
         }
 
         boolean matches(Card card) {
             if (card == null) return false;
             if (!setCode.isBlank() && !card.setCode().equalsIgnoreCase(setCode)) return false;
-            if (tokens.isEmpty()) return true;
-
-            String haystack = normalizeSearchText(String.join(" ",
-                    card.name(),
-                    card.typeLine(),
-                    card.rarity(),
-                    card.supertype(),
-                    String.join(" ", card.types()),
-                    String.join(" ", card.subtypes())
-            ));
-            for (String token : tokens) {
-                if (token == null || token.isBlank()) continue;
-                if (!haystack.contains(token)) return false;
-            }
-            return true;
+            return PokemonCardSearch.matches(card, String.join(" ", tokens));
         }
     }
 
