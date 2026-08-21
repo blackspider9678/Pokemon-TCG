@@ -1,6 +1,7 @@
 package com.spider.pokemon_tcg_addon.fabric;
 
 import com.spider.mtgcard.api.CardItemRegistry;
+import com.spider.mtgcard.api.CardBackTextureRegistry;
 import com.spider.pokemon_tcg_addon.Pokemon_tcg_addon;
 import com.spider.pokemon_tcg_addon.item.PokemonItemGroup;
 import com.spider.pokemon_tcg_addon.item.PokemonItems;
@@ -20,6 +21,8 @@ public final class PokemonFabricRegistries {
         Registry.register(BuiltInRegistries.ITEM, PokemonItems.POKEMON_CARD_ID, PokemonItems.POKEMON_CARD);
         Registry.register(BuiltInRegistries.ITEM, PokemonItems.POKEMON_PACK_ID, PokemonItems.POKEMON_PACK);
         CardItemRegistry.register(Pokemon_tcg_addon.GAME_ID, PokemonItems.POKEMON_CARD);
+        CardBackTextureRegistry.registerItem(PokemonItems.POKEMON_CARD,
+                Identifier.fromNamespaceAndPath(Pokemon_tcg_addon.MOD_ID, "textures/item/pokemon_card.png"));
 
         PokemonRecipes.register();
         Registry.register(BuiltInRegistries.RECIPE_SERIALIZER, PokemonRecipes.POKEMON_PACK_ID, PokemonRecipes.POKEMON_PACK);
